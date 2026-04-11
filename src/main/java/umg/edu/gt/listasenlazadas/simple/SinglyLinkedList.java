@@ -137,8 +137,21 @@ public class SinglyLinkedList<T> {
      * @return cantidad de nodos eliminados
      */
     public int clean() {
-        throw new UnsupportedOperationException(
-                "TODO RETO: Implementar clean() en SinglyLinkedList.");
+        int count = size; 
+        SimpleNode<T> current = head;
+        
+        while (current != null) {
+            SimpleNode<T> nextNode = current.getNext();
+            current.setNext(null); 
+            current = nextNode;
+        }
+
+        
+        head = null;
+        tail = null;
+        size = 0;
+        
+        return count;
     }
 
     /**
@@ -164,8 +177,26 @@ public class SinglyLinkedList<T> {
      * - Lista con varios elementos.
      */
     public void reverseInPlace() {
-        throw new UnsupportedOperationException(
-                "TODO RETO: Implementar reverseInPlace() en SinglyLinkedList.");
+        if (head == null || head.getNext() == null) {
+            return; 
+        }
+
+        SimpleNode<T> previous = null;
+        SimpleNode<T> current = head;
+        SimpleNode<T> next = null;
+
+        // El que era el inicio será el final
+        tail = head;
+
+        while (current != null) {
+            next = current.getNext(); 
+            current.setNext(previous);
+            previous = current;    
+            current = next;           
+        }
+
+       
+        head = previous;
     }
 
     /**
@@ -188,8 +219,37 @@ public class SinglyLinkedList<T> {
      * @return cantidad de nodos eliminados por duplicados
      */
     public int removeDuplicates() {
-        throw new UnsupportedOperationException(
-                "TODO RETO: Implementar removeDuplicates() en SinglyLinkedList.");
+        if (head == null || size <= 1) {
+            return 0;
+        }
+
+        int removedCount = 0;
+        SimpleNode<T> current = head;
+
+        while (current != null) {
+            SimpleNode<T> runner = current; 
+            
+            while (runner.getNext() != null) {
+                if (isSameValue(current.getValue(), runner.getNext().getValue())) {
+             
+                    SimpleNode<T> duplicate = runner.getNext();
+                    runner.setNext(duplicate.getNext());
+                    
+               
+                    if (duplicate == tail) {
+                        tail = runner;
+                    }
+                    
+                    size--;
+                    removedCount++;
+                } else {
+                    runner = runner.getNext();
+                }
+            }
+            current = current.getNext();
+        }
+        
+        return removedCount;
     }
 
     @Override
